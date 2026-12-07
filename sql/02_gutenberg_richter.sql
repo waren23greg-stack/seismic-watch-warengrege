@@ -2,7 +2,7 @@
 -- Mc = completeness threshold: magnitudes below this are under-reported
 USE seismic_watch;
 
-SET @mc = 4.0;
+SET @mc = 4.5;
 
 -- Maximum-likelihood estimate of b (Aki, 1965), with a 0.05 binning correction
 SELECT
