@@ -22,3 +22,14 @@ FROM (
   SELECT 4.5 UNION ALL SELECT 5.0 UNION ALL SELECT 5.5 UNION ALL SELECT 6.0
 ) t
 ORDER BY t.threshold;
+
+-- Sensitivity: b-value and approximate standard error at several thresholds
+SELECT
+  t.mc,
+  COUNT(e.event_id) AS n,
+  ROUND(LOG10(EXP(1)) / (AVG(e.magnitude) - (t.mc - 0.05)), 3) AS b_value,
+  ROUND(LOG10(EXP(1)) / (AVG(e.magnitude) - (t.mc - 0.05)) / SQRT(COUNT(e.event_id)), 3) AS approx_se
+FROM (SELECT 4.0 AS mc UNION ALL SELECT 4.5 UNION ALL SELECT 5.0) t
+JOIN earthquake e ON e.magnitude >= t.mc
+GROUP BY t.mc
+ORDER BY t.mc;
