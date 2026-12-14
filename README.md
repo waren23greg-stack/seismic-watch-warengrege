@@ -110,3 +110,23 @@ The original scope included a construction-risk screen combining seismic data wi
 ## Licence
 
 Data from USGS is public domain. The code in this repository is provided for learning and portfolio use.
+
+## Dashboard
+
+A Streamlit dashboard reads the MySQL database and shows the event map, yearly counts, magnitude distribution, sub-region table and spike-year localities. A magnitude slider and year range filter the view.
+
+To run it locally, from the project root:
+
+streamlit run dashboard/app.py
+
+
+### Screenshots
+
+**Overview: key metrics and event map at magnitude 4.0**
+![Overview](docs/screenshots/01_overview.png)
+
+**Yearly counts and magnitude distribution**
+![Charts](docs/screenshots/04_charts.png)
+
+**Sub-regions and spike-year localities**
+![Tables](docs/screenshots/05_tables.png)
